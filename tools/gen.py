@@ -172,7 +172,8 @@ def ANALOG(dial, hh, hm, **kw):
 
 
 def ROOT(kids, bg, pad=None):
-    d = common("match_parent", "match_parent", id="root", bg=bg, pad=pad)
+    d = {"xmlns:android": "http://schemas.android.com/apk/res/android"}
+    d.update(common("match_parent", "match_parent", id="root", bg=bg, pad=pad))
     return node("FrameLayout", d, kids)
 
 
