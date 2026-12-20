@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="9dp"
+    android:paddingTop="9dp"
+    android:paddingEnd="9dp"
+    android:paddingBottom="9dp"
+    android:background="@drawable/panel_naranja">
+    <AnalogClock
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:dial="@drawable/dial_naranja"
+        android:hand_hour="@drawable/hand_naranja_h"
+        android:hand_minute="@drawable/hand_naranja_m" />
+</FrameLayout>

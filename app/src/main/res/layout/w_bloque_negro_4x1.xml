@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="22dp"
+    android:paddingTop="3dp"
+    android:paddingEnd="22dp"
+    android:paddingBottom="3dp"
+    android:background="@drawable/block_negro">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+        <LinearLayout
+            android:layout_width="46dp"
+            android:layout_height="match_parent"
+            android:paddingStart="0dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="0dp"
+            android:paddingBottom="2dp"
+            android:orientation="vertical">
+            <TextClock
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:format12Hour="EEE"
+                android:format24Hour="EEE"
+                android:fontFamily="@font/barlow_semibold"
+                android:textColor="#E9E7E2"
+                android:gravity="start|center_vertical"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="6sp"
+                android:autoSizeMaxTextSize="240sp"
+                android:autoSizeStepGranularity="1sp" />
+            <TextClock
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:format12Hour="d"
+                android:format24Hour="d"
+                android:fontFamily="@font/barlow_semibold"
+                android:textColor="#66666B"
+                android:gravity="start|center_vertical"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:autoSizeTextType="uniform"
+                android:autoSizeMinTextSize="6sp"
+                android:autoSizeMaxTextSize="240sp"
+                android:autoSizeStepGranularity="1sp" />
+        </LinearLayout>
+        <TextClock
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:paddingStart="4dp"
+            android:paddingTop="0dp"
+            android:paddingEnd="0dp"
+            android:paddingBottom="2dp"
+            android:format12Hour="h:mm"
+            android:format24Hour="HH:mm"
+            android:fontFamily="@font/barlow_medium"
+            android:textColor="#E9E7E2"
+            android:gravity="end|center_vertical"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="6sp"
+            android:autoSizeMaxTextSize="240sp"
+            android:autoSizeStepGranularity="1sp" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,89 +1,81 @@
 package com.gonzalowebdev.reloj
 
-// GENERADO por tools/gen_widgets.py — no editar a mano.
+// GENERADO por tools/gen.py — no editar a mano.
 
-class W_lcd_2x2 : BaseWidget()
-class W_lcd_4x2 : BaseWidget()
-class W_lcd_4x1 : BaseWidget()
 class W_flip_2x2 : BaseWidget()
 class W_flip_4x2 : BaseWidget()
-class W_block_2x1 : BaseWidget()
-class W_block_4x1 : BaseWidget()
-class W_block_2x2 : BaseWidget()
-class W_pixel_blue_2x2 : BaseWidget()
-class W_pixel_blue_4x2 : BaseWidget()
-class W_pixel_blue_4x1 : BaseWidget()
-class W_pixel_pink_2x2 : BaseWidget()
-class W_pixel_pink_4x1 : BaseWidget()
-class W_pixel_dark_2x2 : BaseWidget()
-class W_pixel_dark_4x2 : BaseWidget()
-class W_datecard_4x2 : BaseWidget()
-class W_datecard_2x2 : BaseWidget()
-class W_datecolor_2x2 : BaseWidget()
-class W_datecolor_4x2 : BaseWidget()
-class W_datecolor_4x4 : BaseWidget()
+class W_bloque_naranja_2x1 : BaseWidget()
+class W_bloque_naranja_4x1 : BaseWidget()
+class W_bloque_naranja_2x2 : BaseWidget()
+class W_bloque_negro_2x1 : BaseWidget()
+class W_bloque_negro_4x1 : BaseWidget()
+class W_bloque_negro_2x2 : BaseWidget()
+class W_bloque_verde_2x1 : BaseWidget()
+class W_bloque_verde_4x1 : BaseWidget()
+class W_bloque_verde_2x2 : BaseWidget()
+class W_lcd_2x2 : BaseWidget()
+class W_lcd_4x2 : BaseWidget()
+class W_fecha_lavanda_2x2 : BaseWidget()
+class W_fecha_lavanda_4x2 : BaseWidget()
+class W_fecha_rosa_2x2 : BaseWidget()
+class W_fecha_rosa_4x2 : BaseWidget()
+class W_fecha_menta_2x2 : BaseWidget()
+class W_fecha_menta_4x2 : BaseWidget()
+class W_fecha_durazno_2x2 : BaseWidget()
+class W_fecha_durazno_4x2 : BaseWidget()
 class W_neon_2x1 : BaseWidget()
 class W_neon_4x1 : BaseWidget()
 class W_neon_4x2 : BaseWidget()
-class W_brutal_4x2 : BaseWidget()
-class W_brutal_4x4 : BaseWidget()
-class W_swiss_wide_4x2 : BaseWidget()
 class W_analog_swiss_2x2 : BaseWidget()
 class W_analog_swiss_4x4 : BaseWidget()
-class W_analog_orange_2x2 : BaseWidget()
-class W_analog_orange_4x4 : BaseWidget()
-class W_analog_night_1x1 : BaseWidget()
-class W_analog_night_2x2 : BaseWidget()
+class W_analog_naranja_2x2 : BaseWidget()
+class W_analog_naranja_4x4 : BaseWidget()
+class W_analog_noche_1x1 : BaseWidget()
+class W_analog_noche_2x2 : BaseWidget()
 class W_analog_mono_1x1 : BaseWidget()
 class W_analog_mono_2x2 : BaseWidget()
-class W_analog_pill_2x1 : BaseWidget()
-class W_analog_pill_4x1 : BaseWidget()
 class W_dual_2x2 : BaseWidget()
-class W_dual_4x1 : BaseWidget()
 class W_dual_4x2 : BaseWidget()
-class W_combo_4x2 : BaseWidget()
-class W_tiles_4x2 : BaseWidget()
+class W_dual_4x1 : BaseWidget()
+class W_mosaico_4x2 : BaseWidget()
+class W_aeropuerto_4x2 : BaseWidget()
 
 val ALL_WIDGETS: List<Spec> = listOf(
-    Spec("com.gonzalowebdev.reloj.W_lcd_2x2", "lcd", 2, 2, "LCD Retro 2×2"),
-    Spec("com.gonzalowebdev.reloj.W_lcd_4x2", "lcd", 4, 2, "LCD Retro 4×2"),
-    Spec("com.gonzalowebdev.reloj.W_lcd_4x1", "lcd", 4, 1, "LCD Retro 4×1"),
-    Spec("com.gonzalowebdev.reloj.W_flip_2x2", "flip", 2, 2, "Flip 2×2"),
-    Spec("com.gonzalowebdev.reloj.W_flip_4x2", "flip", 4, 2, "Flip 4×2"),
-    Spec("com.gonzalowebdev.reloj.W_block_2x1", "block", 2, 1, "Bloque 2×1"),
-    Spec("com.gonzalowebdev.reloj.W_block_4x1", "block", 4, 1, "Bloque 4×1"),
-    Spec("com.gonzalowebdev.reloj.W_block_2x2", "block", 2, 2, "Bloque 2×2"),
-    Spec("com.gonzalowebdev.reloj.W_pixel_blue_2x2", "pixel_blue", 2, 2, "Píxel Azul 2×2"),
-    Spec("com.gonzalowebdev.reloj.W_pixel_blue_4x2", "pixel_blue", 4, 2, "Píxel Azul 4×2"),
-    Spec("com.gonzalowebdev.reloj.W_pixel_blue_4x1", "pixel_blue", 4, 1, "Píxel Azul 4×1"),
-    Spec("com.gonzalowebdev.reloj.W_pixel_pink_2x2", "pixel_pink", 2, 2, "Píxel Rosa 2×2"),
-    Spec("com.gonzalowebdev.reloj.W_pixel_pink_4x1", "pixel_pink", 4, 1, "Píxel Rosa 4×1"),
-    Spec("com.gonzalowebdev.reloj.W_pixel_dark_2x2", "pixel_dark", 2, 2, "Píxel Neón 2×2"),
-    Spec("com.gonzalowebdev.reloj.W_pixel_dark_4x2", "pixel_dark", 4, 2, "Píxel Neón 4×2"),
-    Spec("com.gonzalowebdev.reloj.W_datecard_4x2", "datecard", 4, 2, "Fecha Clara 4×2"),
-    Spec("com.gonzalowebdev.reloj.W_datecard_2x2", "datecard", 2, 2, "Fecha Clara 2×2"),
-    Spec("com.gonzalowebdev.reloj.W_datecolor_2x2", "datecolor", 2, 2, "Fecha Color 2×2"),
-    Spec("com.gonzalowebdev.reloj.W_datecolor_4x2", "datecolor", 4, 2, "Fecha Color 4×2"),
-    Spec("com.gonzalowebdev.reloj.W_datecolor_4x4", "datecolor", 4, 4, "Fecha Color 4×4"),
-    Spec("com.gonzalowebdev.reloj.W_neon_2x1", "neon", 2, 1, "Neón 2×1"),
-    Spec("com.gonzalowebdev.reloj.W_neon_4x1", "neon", 4, 1, "Neón 4×1"),
-    Spec("com.gonzalowebdev.reloj.W_neon_4x2", "neon", 4, 2, "Neón 4×2"),
-    Spec("com.gonzalowebdev.reloj.W_brutal_4x2", "brutal", 4, 2, "Panel 4×2"),
-    Spec("com.gonzalowebdev.reloj.W_brutal_4x4", "brutal", 4, 4, "Panel 4×4"),
-    Spec("com.gonzalowebdev.reloj.W_swiss_wide_4x2", "swiss_wide", 4, 2, "Aeropuerto 4×2"),
-    Spec("com.gonzalowebdev.reloj.W_analog_swiss_2x2", "analog_swiss", 2, 2, "Analógico Suizo 2×2"),
-    Spec("com.gonzalowebdev.reloj.W_analog_swiss_4x4", "analog_swiss", 4, 4, "Analógico Suizo 4×4"),
-    Spec("com.gonzalowebdev.reloj.W_analog_orange_2x2", "analog_orange", 2, 2, "Analógico Naranja 2×2"),
-    Spec("com.gonzalowebdev.reloj.W_analog_orange_4x4", "analog_orange", 4, 4, "Analógico Naranja 4×4"),
-    Spec("com.gonzalowebdev.reloj.W_analog_night_1x1", "analog_night", 1, 1, "Analógico Noche 1×1"),
-    Spec("com.gonzalowebdev.reloj.W_analog_night_2x2", "analog_night", 2, 2, "Analógico Noche 2×2"),
-    Spec("com.gonzalowebdev.reloj.W_analog_mono_1x1", "analog_mono", 1, 1, "Analógico Mono 1×1"),
-    Spec("com.gonzalowebdev.reloj.W_analog_mono_2x2", "analog_mono", 2, 2, "Analógico Mono 2×2"),
-    Spec("com.gonzalowebdev.reloj.W_analog_pill_2x1", "analog_pill", 2, 1, "Píldora 2×1"),
-    Spec("com.gonzalowebdev.reloj.W_analog_pill_4x1", "analog_pill", 4, 1, "Píldora 4×1"),
-    Spec("com.gonzalowebdev.reloj.W_dual_2x2", "dual", 2, 2, "Reloj Dual 2×2"),
-    Spec("com.gonzalowebdev.reloj.W_dual_4x1", "dual", 4, 1, "Reloj Dual 4×1"),
-    Spec("com.gonzalowebdev.reloj.W_dual_4x2", "dual", 4, 2, "Reloj Dual 4×2"),
-    Spec("com.gonzalowebdev.reloj.W_combo_4x2", "combo", 4, 2, "Combo 4×2"),
-    Spec("com.gonzalowebdev.reloj.W_tiles_4x2", "tiles", 4, 2, "Mosaico 4×2")
+    Spec("flip_2x2", "com.gonzalowebdev.reloj.W_flip_2x2", R.layout.w_flip_2x2, "Flip", "Flip 2×2", 2, 2, false),
+    Spec("flip_4x2", "com.gonzalowebdev.reloj.W_flip_4x2", R.layout.w_flip_4x2, "Flip", "Flip 4×2", 4, 2, false),
+    Spec("bloque_naranja_2x1", "com.gonzalowebdev.reloj.W_bloque_naranja_2x1", R.layout.w_bloque_naranja_2x1, "Bloque Naranja", "Bloque Naranja 2×1", 2, 1, false),
+    Spec("bloque_naranja_4x1", "com.gonzalowebdev.reloj.W_bloque_naranja_4x1", R.layout.w_bloque_naranja_4x1, "Bloque Naranja", "Bloque Naranja 4×1", 4, 1, false),
+    Spec("bloque_naranja_2x2", "com.gonzalowebdev.reloj.W_bloque_naranja_2x2", R.layout.w_bloque_naranja_2x2, "Bloque Naranja", "Bloque Naranja 2×2", 2, 2, false),
+    Spec("bloque_negro_2x1", "com.gonzalowebdev.reloj.W_bloque_negro_2x1", R.layout.w_bloque_negro_2x1, "Bloque Negro", "Bloque Negro 2×1", 2, 1, false),
+    Spec("bloque_negro_4x1", "com.gonzalowebdev.reloj.W_bloque_negro_4x1", R.layout.w_bloque_negro_4x1, "Bloque Negro", "Bloque Negro 4×1", 4, 1, false),
+    Spec("bloque_negro_2x2", "com.gonzalowebdev.reloj.W_bloque_negro_2x2", R.layout.w_bloque_negro_2x2, "Bloque Negro", "Bloque Negro 2×2", 2, 2, false),
+    Spec("bloque_verde_2x1", "com.gonzalowebdev.reloj.W_bloque_verde_2x1", R.layout.w_bloque_verde_2x1, "Bloque Verde", "Bloque Verde 2×1", 2, 1, false),
+    Spec("bloque_verde_4x1", "com.gonzalowebdev.reloj.W_bloque_verde_4x1", R.layout.w_bloque_verde_4x1, "Bloque Verde", "Bloque Verde 4×1", 4, 1, false),
+    Spec("bloque_verde_2x2", "com.gonzalowebdev.reloj.W_bloque_verde_2x2", R.layout.w_bloque_verde_2x2, "Bloque Verde", "Bloque Verde 2×2", 2, 2, false),
+    Spec("lcd_2x2", "com.gonzalowebdev.reloj.W_lcd_2x2", R.layout.w_lcd_2x2, "LCD Retro", "LCD Retro 2×2", 2, 2, false),
+    Spec("lcd_4x2", "com.gonzalowebdev.reloj.W_lcd_4x2", R.layout.w_lcd_4x2, "LCD Retro", "LCD Retro 4×2", 4, 2, false),
+    Spec("fecha_lavanda_2x2", "com.gonzalowebdev.reloj.W_fecha_lavanda_2x2", R.layout.w_fecha_lavanda_2x2, "Fecha Lavanda", "Fecha Lavanda 2×2", 2, 2, false),
+    Spec("fecha_lavanda_4x2", "com.gonzalowebdev.reloj.W_fecha_lavanda_4x2", R.layout.w_fecha_lavanda_4x2, "Fecha Lavanda", "Fecha Lavanda 4×2", 4, 2, false),
+    Spec("fecha_rosa_2x2", "com.gonzalowebdev.reloj.W_fecha_rosa_2x2", R.layout.w_fecha_rosa_2x2, "Fecha Rosa", "Fecha Rosa 2×2", 2, 2, false),
+    Spec("fecha_rosa_4x2", "com.gonzalowebdev.reloj.W_fecha_rosa_4x2", R.layout.w_fecha_rosa_4x2, "Fecha Rosa", "Fecha Rosa 4×2", 4, 2, false),
+    Spec("fecha_menta_2x2", "com.gonzalowebdev.reloj.W_fecha_menta_2x2", R.layout.w_fecha_menta_2x2, "Fecha Menta", "Fecha Menta 2×2", 2, 2, false),
+    Spec("fecha_menta_4x2", "com.gonzalowebdev.reloj.W_fecha_menta_4x2", R.layout.w_fecha_menta_4x2, "Fecha Menta", "Fecha Menta 4×2", 4, 2, false),
+    Spec("fecha_durazno_2x2", "com.gonzalowebdev.reloj.W_fecha_durazno_2x2", R.layout.w_fecha_durazno_2x2, "Fecha Durazno", "Fecha Durazno 2×2", 2, 2, false),
+    Spec("fecha_durazno_4x2", "com.gonzalowebdev.reloj.W_fecha_durazno_4x2", R.layout.w_fecha_durazno_4x2, "Fecha Durazno", "Fecha Durazno 4×2", 4, 2, false),
+    Spec("neon_2x1", "com.gonzalowebdev.reloj.W_neon_2x1", R.layout.w_neon_2x1, "Neón", "Neón 2×1", 2, 1, false),
+    Spec("neon_4x1", "com.gonzalowebdev.reloj.W_neon_4x1", R.layout.w_neon_4x1, "Neón", "Neón 4×1", 4, 1, false),
+    Spec("neon_4x2", "com.gonzalowebdev.reloj.W_neon_4x2", R.layout.w_neon_4x2, "Neón", "Neón 4×2", 4, 2, false),
+    Spec("analog_swiss_2x2", "com.gonzalowebdev.reloj.W_analog_swiss_2x2", R.layout.w_analog_swiss_2x2, "Analógico Suizo", "Analógico Suizo 2×2", 2, 2, false),
+    Spec("analog_swiss_4x4", "com.gonzalowebdev.reloj.W_analog_swiss_4x4", R.layout.w_analog_swiss_4x4, "Analógico Suizo", "Analógico Suizo 4×4", 4, 4, false),
+    Spec("analog_naranja_2x2", "com.gonzalowebdev.reloj.W_analog_naranja_2x2", R.layout.w_analog_naranja_2x2, "Analógico Naranja", "Analógico Naranja 2×2", 2, 2, false),
+    Spec("analog_naranja_4x4", "com.gonzalowebdev.reloj.W_analog_naranja_4x4", R.layout.w_analog_naranja_4x4, "Analógico Naranja", "Analógico Naranja 4×4", 4, 4, false),
+    Spec("analog_noche_1x1", "com.gonzalowebdev.reloj.W_analog_noche_1x1", R.layout.w_analog_noche_1x1, "Analógico Noche", "Analógico Noche 1×1", 1, 1, false),
+    Spec("analog_noche_2x2", "com.gonzalowebdev.reloj.W_analog_noche_2x2", R.layout.w_analog_noche_2x2, "Analógico Noche", "Analógico Noche 2×2", 2, 2, false),
+    Spec("analog_mono_1x1", "com.gonzalowebdev.reloj.W_analog_mono_1x1", R.layout.w_analog_mono_1x1, "Analógico Mono", "Analógico Mono 1×1", 1, 1, false),
+    Spec("analog_mono_2x2", "com.gonzalowebdev.reloj.W_analog_mono_2x2", R.layout.w_analog_mono_2x2, "Analógico Mono", "Analógico Mono 2×2", 2, 2, false),
+    Spec("dual_2x2", "com.gonzalowebdev.reloj.W_dual_2x2", R.layout.w_dual_2x2, "Reloj Dual", "Reloj Dual 2×2", 2, 2, true),
+    Spec("dual_4x2", "com.gonzalowebdev.reloj.W_dual_4x2", R.layout.w_dual_4x2, "Reloj Dual", "Reloj Dual 4×2", 4, 2, true),
+    Spec("dual_4x1", "com.gonzalowebdev.reloj.W_dual_4x1", R.layout.w_dual_4x1, "Reloj Dual", "Reloj Dual 4×1", 4, 1, true),
+    Spec("mosaico_4x2", "com.gonzalowebdev.reloj.W_mosaico_4x2", R.layout.w_mosaico_4x2, "Mosaico", "Mosaico 4×2", 4, 2, true),
+    Spec("aeropuerto_4x2", "com.gonzalowebdev.reloj.W_aeropuerto_4x2", R.layout.w_aeropuerto_4x2, "Aeropuerto", "Aeropuerto 4×2", 4, 2, true)
 )

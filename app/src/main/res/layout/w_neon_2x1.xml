@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="12dp"
+    android:paddingTop="3dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="4dp"
+    android:background="@drawable/neon_bg">
+    <TextClock
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:format12Hour="h:mm"
+        android:format24Hour="HH:mm"
+        android:fontFamily="@font/barlow_condensed_medium"
+        android:textColor="#5EF6FF"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="6sp"
+        android:autoSizeMaxTextSize="240sp"
+        android:autoSizeStepGranularity="1sp"
+        android:shadowColor="#5EF6FF"
+        android:shadowRadius="16"
+        android:shadowDx="0"
+        android:shadowDy="0" />
+</FrameLayout>
