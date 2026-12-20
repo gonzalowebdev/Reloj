@@ -61,7 +61,7 @@
                         android:layout_height="match_parent"
                         android:text="88:88"
                         android:fontFamily="@font/dm_mono_medium"
-                        android:textColor="#1F2B3B22"
+                        android:textColor="#0E1E2915"
                         android:gravity="center"
                         android:includeFontPadding="false"
                         android:maxLines="1"

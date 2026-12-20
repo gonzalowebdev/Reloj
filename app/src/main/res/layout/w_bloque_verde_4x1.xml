@@ -35,7 +35,8 @@
                 android:autoSizeTextType="uniform"
                 android:autoSizeMinTextSize="6sp"
                 android:autoSizeMaxTextSize="240sp"
-                android:autoSizeStepGranularity="1sp" />
+                android:autoSizeStepGranularity="1sp"
+                android:textAllCaps="true" />
             <TextClock
                 android:layout_width="match_parent"
                 android:layout_height="0dp"

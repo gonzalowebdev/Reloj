@@ -266,16 +266,18 @@ def design_flip():
     shape("flip_bot", solid="#323235", corners=(0, 0, 10, 10))
     shape("flip_hinge", solid="#18181A", r=2)
 
-    def card(fmt, left):
-        return FR([
+    def card(fmt, left, small):
+        kids = [
             VL([VIEW("match_parent", "0dp", "flip_top", wt=1), VIEW("match_parent", "0dp", "flip_bot", wt=1)]),
-            TC(fmt, F_COND_SB, "#F4F4F6", pad=(0, 2, 0, 0)),
+            TC(fmt, F_COND_SB, "#F4F4F6", pad=(5, 4, 5, 2) if small else (4, 3, 4, 1)),
             VIEW("match_parent", "1.5dp", "#111113", lg="center_vertical"),
-            VIEW("5dp", "16dp", "flip_hinge", lg="start|center_vertical" if left else "end|center_vertical", mg=(0, 0, 0, 0)),
-        ], w="0dp", wt=1, mg=(0, 0, 3, 0) if left else (3, 0, 0, 0))
+        ]
+        if not small:
+            kids.append(VIEW("5dp", "16dp", "flip_hinge", lg="start|center_vertical" if left else "end|center_vertical"))
+        return FR(kids, w="0dp", wt=1, mg=(0, 0, 3, 0) if left else (3, 0, 0, 0))
 
-    for wc, hc, pad in ((2, 2, (10, 10)), (4, 2, (14, 11))):
-        body = HL([card(("hh", "HH"), True), card("mm", False)])
+    for wc, hc, pad in ((2, 2, (11, 15)), (4, 2, (14, 11))):
+        body = HL([card(("hh", "HH"), True, wc == 2), card("mm", False, wc == 2)])
         reg("flip_%dx%d" % (wc, hc), "Flip", wc, hc, "Reloj de tarjetas giratorias", ROOT([body], "flip_bg", pad))
 
 
@@ -290,15 +292,15 @@ def design_bloque():
         for wc, hc in ((2, 1), (4, 1)):
             lw = "30dp" if wc == 2 else "46dp"
             left = VL([
-                TC("EEE", F_BAR_SB, fg, "v", 1, g="start|center_vertical"),
+                TC("EEE", F_BAR_SB, fg, "v", 1, g="start|center_vertical", caps=True),
                 TC("d", F_BAR_SB, dim, "v", 1, g="start|center_vertical"),
             ], w=lw, pad=(0, 2, 0, 2))
             time = TC(("h:mm", "HH:mm"), F_BAR_M, fg, "h", 1, g="end|center_vertical", pad=(4, 0, 0, 2))
             reg("bloque_%s_%dx%d" % (key, wc, hc), group, wc, hc, "Hora grande sobre un bloque de color",
                 ROOT([HL([left, time])], "block_" + key, (16, 3, 16, 3) if wc == 2 else (22, 3, 22, 3)))
         stack = VL([
-            TC(("hh", "HH"), F_COND_B, fg, "v", 1),
-            TC("mm", F_COND_B, fg, "v", 1),
+            TC(("hh", "HH"), F_COND_B, fg, "v", 1, mg=(0, 0, 0, -7)),
+            TC("mm", F_COND_B, fg, "v", 1, mg=(0, -7, 0, 0)),
         ])
         reg("bloque_%s_2x2" % key, group, 2, 2, "Hora grande sobre un bloque de color", ROOT([stack], "block_" + key, (10, 6, 10, 6)))
 
@@ -310,9 +312,9 @@ def design_lcd():
     shape("lcd_btn", solid="#2D2D30", oval=True, stroke=(1.5, "#444448"))
     shape("lcd_toggle", solid="#0B0B0C", r=20)
     shape("lcd_knob", solid=ORANGE, oval=True)
-    ghost_c = "#1F2B3B22"
+    ghost_c = "#0E1E2915"
     for wc, hc in ((2, 2), (4, 2)):
-        pill = TC("EEE d MMM", F_MONO, "#D8E5B6", "h", None, size=10, bg="lcd_pill", pad=(10, 0, 10, 0), w="wrap_content")
+        pill = TC("EEE d MMM" if wc == 4 else "EEE d", F_MONO, "#D8E5B6", "h", None, size=10, bg="lcd_pill", pad=(10, 0, 10, 0), w="wrap_content")
         top = HL([pill, VIEW("0dp", "match_parent", None, wt=1)], h="20dp")
         timebox = FR([
             TV("88:88", F_MONO, ghost_c, "f"),

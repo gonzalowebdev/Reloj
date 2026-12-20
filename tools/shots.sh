@@ -15,7 +15,7 @@ adb shell cmd locale set-app-locales com.gonzalowebdev.reloj --locales es-AR >/d
 adb shell input keyevent 82
 for n in $(cat tools/shots.txt); do
   adb shell am start -S -n com.gonzalowebdev.reloj/.MainActivity --es shot "$n" >/dev/null 2>&1
-  sleep 2
+  sleep 4
   adb exec-out screencap -p > "shots/$n.png"
 done
 adb shell am start -S -n com.gonzalowebdev.reloj/.MainActivity >/dev/null 2>&1
