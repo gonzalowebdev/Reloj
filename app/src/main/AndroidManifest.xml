@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Alarma exacta para cambiar el minuto en los widgets (permiso automático en Android 13+) -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Reloj">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".TickReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.gonzalowebdev.reloj.TICK" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- WIDGETS:BEGIN -->
+        <receiver
+            android:name=".W_lcd_2x2"
+            android:exported="true"
+            android:label="@string/w_lcd_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_lcd_2x2" />
+        </receiver>
+        <receiver
+            android:name=".W_lcd_4x2"
+            android:exported="true"
+            android:label="@string/w_lcd_4x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_lcd_4x2" />
+        </receiver>
+        <receiver
+            android:name=".W_lcd_4x1"
+            android:exported="true"
+            android:label="@string/w_lcd_4x1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_lcd_4x1" />
+        </receiver>
+        <receiver
+            android:name=".W_flip_2x2"
+            android:exported="true"
+            android:label="@string/w_flip_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_flip_2x2" />
+        </receiver>
+        <receiver
+            android:name=".W_flip_4x2"
+            android:exported="true"
+            android:label="@string/w_flip_4x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_flip_4x2" />
+        </receiver>
+        <receiver
+            android:name=".W_block_2x1"
+            android:exported="true"
+            android:label="@string/w_block_2x1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_block_2x1" />
+        </receiver>
+        <receiver
+            android:name=".W_block_4x1"
+            android:exported="true"
+            android:label="@string/w_block_4x1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_block_4x1" />
+        </receiver>
+        <receiver
+            android:name=".W_block_2x2"
+            android:exported="true"
+            android:label="@string/w_block_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_block_2x2" />
+        </receiver>
+        <receiver
+            android:name=".W_pixel_blue_2x2"
+            android:exported="true"
+            android:label="@string/w_pixel_blue_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_pixel_blue_2x2" />
+        </receiver>
+        <receiver
+            android:name=".W_pixel_blue_4x2"
+            android:exported="true"
+            android:label="@string/w_pixel_blue_4x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_pixel_blue_4x2" />
+        </receiver>
+        <receiver
+            android:name=".W_pixel_blue_4x1"
+            android:exported="true"
+            android:label="@string/w_pixel_blue_4x1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_pixel_blue_4x1" />
+        </receiver>
+        <receiver
+            android:name=".W_pixel_pink_2x2"
+            android:exported="true"
+            android:label="@string/w_pixel_pink_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_pixel_pink_2x2" />
+        </receiver>
+        <receiver
+            android:name=".W_pixel_pink_4x1"
+            android:exported="true"
+            android:label="@string/w_pixel_pink_4x1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_pixel_pink_4x1" />
+        </receiver>
+        <receiver
+            android:name=".W_pixel_dark_2x2"
+            android:exported="true"
+            android:label="@string/w_pixel_dark_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_pixel_dark_2x2" />
+        </receiver>
+        <receiver
+            android:name=".W_pixel_dark_4x2"
+            android:exported="true"
+            android:label="@string/w_pixel_dark_4x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_pixel_dark_4x2" />
+        </receiver>
+        <receiver
+            android:name=".W_datecard_4x2"
+            android:exported="true"
+            android:label="@string/w_datecard_4x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_datecard_4x2" />
+        </receiver>
+        <receiver
+            android:name=".W_datecard_2x2"
+            android:exported="true"
+            android:label="@string/w_datecard_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_datecard_2x2" />
+        </receiver>
+        <receiver
+            android:name=".W_datecolor_2x2"
+            android:exported="true"
+            android:label="@string/w_datecolor_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_datecolor_2x2" />
+        </receiver>
+        <receiver
+            android:name=".W_datecolor_4x2"
+            android:exported="true"
+            android:label="@string/w_datecolor_4x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_datecolor_4x2" />
+        </receiver>
+        <receiver
+            android:name=".W_datecolor_4x4"
+            android:exported="true"
+            android:label="@string/w_datecolor_4x4">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_datecolor_4x4" />
+        </receiver>
+        <receiver
+            android:name=".W_neon_2x1"
+            android:exported="true"
+            android:label="@string/w_neon_2x1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_neon_2x1" />
+        </receiver>
+        <receiver
+            android:name=".W_neon_4x1"
+            android:exported="true"
+            android:label="@string/w_neon_4x1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_neon_4x1" />
+        </receiver>
+        <receiver
+            android:name=".W_neon_4x2"
+            android:exported="true"
+            android:label="@string/w_neon_4x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_neon_4x2" />
+        </receiver>
+        <receiver
+            android:name=".W_brutal_4x2"
+            android:exported="true"
+            android:label="@string/w_brutal_4x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_brutal_4x2" />
+        </receiver>
+        <receiver
+            android:name=".W_brutal_4x4"
+            android:exported="true"
+            android:label="@string/w_brutal_4x4">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_brutal_4x4" />
+        </receiver>
+        <receiver
+            android:name=".W_swiss_wide_4x2"
+            android:exported="true"
+            android:label="@string/w_swiss_wide_4x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_swiss_wide_4x2" />
+        </receiver>
+        <receiver
+            android:name=".W_analog_swiss_2x2"
+            android:exported="true"
+            android:label="@string/w_analog_swiss_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_analog_swiss_2x2" />
+        </receiver>
+        <receiver
+            android:name=".W_analog_swiss_4x4"
+            android:exported="true"
+            android:label="@string/w_analog_swiss_4x4">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_analog_swiss_4x4" />
+        </receiver>
+        <receiver
+            android:name=".W_analog_orange_2x2"
+            android:exported="true"
+            android:label="@string/w_analog_orange_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_analog_orange_2x2" />
+        </receiver>
+        <receiver
+            android:name=".W_analog_orange_4x4"
+            android:exported="true"
+            android:label="@string/w_analog_orange_4x4">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_analog_orange_4x4" />
+        </receiver>
+        <receiver
+            android:name=".W_analog_night_1x1"
+            android:exported="true"
+            android:label="@string/w_analog_night_1x1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_analog_night_1x1" />
+        </receiver>
+        <receiver
+            android:name=".W_analog_night_2x2"
+            android:exported="true"
+            android:label="@string/w_analog_night_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_analog_night_2x2" />
+        </receiver>
+        <receiver
+            android:name=".W_analog_mono_1x1"
+            android:exported="true"
+            android:label="@string/w_analog_mono_1x1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_analog_mono_1x1" />
+        </receiver>
+        <receiver
+            android:name=".W_analog_mono_2x2"
+            android:exported="true"
+            android:label="@string/w_analog_mono_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_analog_mono_2x2" />
+        </receiver>
+        <receiver
+            android:name=".W_analog_pill_2x1"
+            android:exported="true"
+            android:label="@string/w_analog_pill_2x1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_analog_pill_2x1" />
+        </receiver>
+        <receiver
+            android:name=".W_analog_pill_4x1"
+            android:exported="true"
+            android:label="@string/w_analog_pill_4x1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_analog_pill_4x1" />
+        </receiver>
+        <receiver
+            android:name=".W_dual_2x2"
+            android:exported="true"
+            android:label="@string/w_dual_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_dual_2x2" />
+        </receiver>
+        <receiver
+            android:name=".W_dual_4x1"
+            android:exported="true"
+            android:label="@string/w_dual_4x1">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_dual_4x1" />
+        </receiver>
+        <receiver
+            android:name=".W_dual_4x2"
+            android:exported="true"
+            android:label="@string/w_dual_4x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_dual_4x2" />
+        </receiver>
+        <receiver
+            android:name=".W_combo_4x2"
+            android:exported="true"
+            android:label="@string/w_combo_4x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_combo_4x2" />
+        </receiver>
+        <receiver
+            android:name=".W_tiles_4x2"
+            android:exported="true"
+            android:label="@string/w_tiles_4x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tiles_4x2" />
+        </receiver>
+        <!-- WIDGETS:END -->
+    </application>
+</manifest>
