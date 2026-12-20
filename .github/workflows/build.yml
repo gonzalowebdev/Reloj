@@ -24,7 +24,16 @@ jobs:
         with:
           gradle-version: "8.9"
       - name: Compilar APK firmado (release optimizado)
-        run: gradle :app:assembleRelease -Pvcode=${{ github.run_number }} --no-daemon --stacktrace
+        run: |
+          set -o pipefail
+          gradle :app:assembleRelease -Pvcode=${{ github.run_number }} --no-daemon --stacktrace 2>&1 | tee build.log
+      - name: Publicar log de compilación
+        if: always()
+        run: |
+          mkdir -p /tmp/lg && grep -E "error:|e: |warning: |FAILED|What went wrong|Execution failed|AAPT|BUILD" -A3 build.log | head -300 > /tmp/lg/build.txt || true
+          tail -80 build.log >> /tmp/lg/build.txt
+          cd /tmp/lg && git init -q -b buildlog && git config user.email ci@users.noreply.github.com && git config user.name ci
+          git add -A && git commit -qm "log" && git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" buildlog
       - name: Publicar release con el APK
         env:
           GH_TOKEN: ${{ github.token }}
