@@ -111,7 +111,7 @@ def FR(kids, w="match_parent", h="match_parent", **kw):
 
 
 def VIEW(w, h, bg, **kw):
-    return node("View", common(w, h, bg=bg, **kw))
+    return node("FrameLayout", common(w, h, bg=bg, **kw))
 
 
 AUTO = {
